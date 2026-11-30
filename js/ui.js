@@ -4,52 +4,91 @@ document.querySelector(".panel").innerHTML = `
 <div class="pid-control-row">
 
     <div class="knob-container">
-        <svg class="knob" id="pKnob" width="110" height="110"></svg>
+        <svg class="knob" id="pKnob"></svg>
         <div class="knob-label">Proportionate</div>
         <div class="knob-value" id="pVal">1.0</div>
     </div>
 
     <div class="knob-container">
-        <svg class="knob" id="iKnob" width="110" height="110"></svg>
+        <svg class="knob" id="iKnob"></svg>
         <div class="knob-label">Integral</div>
         <div class="knob-value" id="iVal">0.00</div>
     </div>
 
     <div class="knob-container">
-        <svg class="knob" id="dKnob" width="110" height="110"></svg>
+        <svg class="knob" id="dKnob"></svg>
         <div class="knob-label">Derivative</div>
         <div class="knob-value" id="dVal">0.0</div>
     </div>
 
 </div>
 
+<hr>
+
 <button id="startBtn">Start</button>
 
 <hr>
 
-<hr>
+<div class="setpoint-panel">
 
-<label for="targetAltitude">
-    Target Altitude (m)
-</label>
+    <label>
+        Target Altitude
+    </label>
 
-<input
-    type="number"
-    id="targetAltitude"
-    value="500"
-    min="0"
-    max="1000"
-    step="10">
+    <div class="altitude-input-wrapper">
+
+        <input
+            type="number"
+            id="targetAltitude"
+            value="0"
+            min="0"
+            max="1000"
+            step="10">
+
+        <span>m</span>
+
+    </div>
+
+</div>
 
 <hr>
 
 <div class="telemetry">
 
-<p>Altitude: <span id="altitudeDisplay">0</span> m</p>
-<p>Velocity: <span id="velocityDisplay">0</span> m/s</p>
-<p>Target Altitude:<span id="targetAltitudeDisplay">500</span>m</p>
-<p>Fuel: <span id="fuelDisplay">0</span> %</p>
-<p>Thrust: <span id="thrustDisplay">0</span></p>
+<div class="telemetry-row">
+    <span class="telemetry-label">Altitude</span>
+    <span class="telemetry-value">
+        <span id="altitudeDisplay">0</span> m
+    </span>
+</div>
+
+<div class="telemetry-row">
+    <span class="telemetry-label">Velocity</span>
+    <span class="telemetry-value">
+        <span id="velocityDisplay">0</span> m/s
+    </span>
+</div>
+
+<div class="telemetry-row">
+    <span class="telemetry-label">Target Altitude</span>
+    <span class="telemetry-value">
+        <span id="targetAltitudeDisplay">500</span> m
+    </span>
+</div>
+
+<div class="telemetry-row">
+    <span class="telemetry-label">Fuel</span>
+    <span class="telemetry-value">
+        <span id="fuelDisplay">0</span> %
+    </span>
+</div>
+
+<div class="telemetry-row">
+    <span class="telemetry-label">Thrust</span>
+    <span class="telemetry-value">
+        <span id="thrustDisplay">0</span>
+    </span>
+</div>
 
 </div>
 

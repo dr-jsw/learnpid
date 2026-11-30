@@ -17,8 +17,18 @@ function createKnob(
 
     let value = initial;
 
-    const radius = 30;
-    const center = 55;
+    const size = 110;
+
+    svg.setAttribute(
+        "viewBox",
+        `0 0 ${size} ${size}`
+    );
+
+    const center =
+        size / 2;
+
+    const radius =
+        size * 0.36;
 
     svg.innerHTML = `
         <circle cx="${center}"

@@ -14,7 +14,7 @@ const ctx =
 // Vehicle State
 // =======================================
 
-let targetAltitude = 500;
+let targetAltitude = 0;
 let altitude;
 let velocity;
 let fuel;

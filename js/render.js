@@ -122,44 +122,67 @@ function drawLander() {
     const y =
         canvas.height * 0.7;
 
-    // Body
+    // Main body
 
-    ctx.fillStyle =
-        "#2563eb";
-
-    ctx.fillRect(
-        x - 20,
-        y,
-        40,
-        40
-    );
-
-    // Legs
-
-    ctx.strokeStyle =
-        "#ffffff";
+    ctx.fillStyle = "#c0c0c0";
 
     ctx.beginPath();
 
-    ctx.moveTo(
-        x - 15,
-        y + 40
+    ctx.moveTo(x - 18, y + 10);
+    ctx.lineTo(x - 12, y + 35);
+    ctx.lineTo(x + 12, y + 35);
+    ctx.lineTo(x + 18, y + 10);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    // Top cabin
+
+    ctx.fillStyle = "#e5e5e5";
+
+    ctx.fillRect(
+        x - 8,
+        y,
+        16,
+        12
     );
 
-    ctx.lineTo(
-        x - 25,
-        y + 50
+    // Window
+
+    ctx.fillStyle = "#66ccff";
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x,
+        y + 6,
+        4,
+        0,
+        Math.PI * 2
     );
 
-    ctx.moveTo(
-        x + 15,
-        y + 40
-    );
+    ctx.fill();
 
-    ctx.lineTo(
-        x + 25,
-        y + 50
-    );
+    // Legs
+
+    ctx.strokeStyle = "#ddd";
+
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+
+    ctx.moveTo(x - 10, y + 35);
+    ctx.lineTo(x - 25, y + 55);
+
+    ctx.moveTo(x + 10, y + 35);
+    ctx.lineTo(x + 25, y + 55);
+
+    ctx.moveTo(x - 30, y + 55);
+    ctx.lineTo(x - 20, y + 55);
+
+    ctx.moveTo(x + 20, y + 55);
+    ctx.lineTo(x + 30, y + 55);
 
     ctx.stroke();
 
@@ -179,12 +202,41 @@ function drawLander() {
         ctx.fillStyle =
             "orange";
 
-        ctx.fillRect(
-            x - 5,
-            y + 40,
-            10,
+        ctx.beginPath();
+
+        ctx.moveTo(x - 8, y + 35);
+
+        ctx.lineTo(
+            x,
+            y + 35 +
             flameLength
         );
+
+        ctx.lineTo(x + 8, y + 35);
+
+        ctx.closePath();
+
+        ctx.fillStyle = "orange";
+
+        ctx.fill();
+
+        ctx.beginPath();
+
+        ctx.moveTo(x - 4, y + 35);
+
+        ctx.lineTo(
+            x,
+            y + 25 +
+            flameLength
+        );
+
+        ctx.lineTo(x + 4, y + 35);
+
+        ctx.closePath();
+
+        ctx.fillStyle = "yellow";
+
+        ctx.fill();
     }
 }
 
@@ -339,8 +391,20 @@ function drawExplosion() {
         explosionParticles.length === 0 &&
         explosionFrame > 30
     ) {
+        
+        ctx.fillStyle =
+        "#8B0000";
 
-        exploded = false;
+        ctx.font = "40px Times New Roman";
+
+        ctx.textAlign = 'center'; 
+
+        ctx.fillText(
+            "YOU DIED",
+            (canvas.width/2),
+            canvas.height*2/3
+        );
+        //exploded = false;
     }
 }
 
