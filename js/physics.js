@@ -146,8 +146,7 @@ function handleTouchdown() {
         CONFIG.touchdownLimit
     ) {
 
-        status.innerText =
-            `Safe Landing (${touchdownVelocity.toFixed(1)} m/s)`;
+        //Safe landing
 
     } else {
 
@@ -155,8 +154,6 @@ function handleTouchdown() {
 
         createExplosion();
 
-        status.innerText =
-            `Crash Landing (${touchdownVelocity.toFixed(1)} m/s)`;
     }
 }
 
@@ -191,9 +188,6 @@ function resetSimulation() {
     altitudeHistory = [];
     targetAltitudeHistory = [];
 
-    document.getElementById(
-        "status"
-    ).innerText = "Ready";
 }
 
 resetSimulation();
