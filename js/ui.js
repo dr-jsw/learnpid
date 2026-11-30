@@ -92,7 +92,6 @@ document.querySelector(".panel").innerHTML = `
 
 </div>
 
-<h3 id="status">Ready</h3>
 `;
 
 document.getElementById(
